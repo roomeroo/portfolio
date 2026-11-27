@@ -21,8 +21,8 @@ Portfolio personal hecho con [Astro](https://astro.build) y [Tailwind CSS 4](htt
 
 ```text
 src/
-├── components/   Componentes Astro (Marquee, StatusPanel, Cursor)
-├── data/         Contenido en TypeScript (items del marquee)
+├── components/   Componentes Astro (About, Marquee, StatusPanel, Cursor)
+├── data/         Contenido en TypeScript (about, items del marquee)
 ├── assets/       Foto y logo original (logo-ar.png, origen de los favicons)
 ├── layouts/      BaseLayout: <head>, metadatos y <body>
 ├── pages/        Rutas (index.astro)
