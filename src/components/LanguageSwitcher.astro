@@ -1,0 +1,35 @@
+---
+// Switcher "es / en": enlaza a la misma página en el otro idioma. Se calcula en build, sin JS.
+import { getAlternates, localeNames, locales, useTranslations, type Locale } from '../i18n/utils';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const alternates = getAlternates(Astro.url.pathname);
+---
+
+<ul class="flex items-center gap-1.5" aria-label={t('nav.language')}>
+	{locales.map((alt, i) => (
+		<>
+			{i > 0 && <li class="text-text-secondary/60" aria-hidden="true">/</li>}
+			<li>
+				<a
+					href={alternates[alt]}
+					hreflang={alt}
+					lang={alt}
+					aria-label={localeNames[alt]}
+					aria-current={alt === locale ? 'page' : undefined}
+					class:list={[
+						'hover:text-text focus-visible:text-text',
+						alt === locale ? 'text-accent-text' : 'text-text-secondary',
+					]}
+				>
+					{alt}
+				</a>
+			</li>
+		</>
+	))}
+</ul>

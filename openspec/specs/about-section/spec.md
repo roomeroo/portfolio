@@ -7,11 +7,15 @@ Defines the "Sobre mí" section of the home page: who the owner is, their educat
 ## Requirements
 
 ### Requirement: Section structure
-The About section SHALL be identified by the anchor `#sobre-mi`, start with the index label "// 01", and show a large display heading next to the body on md+ (single column below md), separated from the hero by a subtle top border.
+The About section SHALL be identified by a localised anchor (`#sobre-mi` in Spanish, `#about` in English), start with the index label "// 01", and show a large display heading next to the body on md+ (single column below md), separated from the hero by a subtle top border.
 
 #### Scenario: Anchor link
 - **WHEN** a visitor opens `/#sobre-mi`
 - **THEN** the page scrolls to the About section
+
+#### Scenario: English anchor
+- **WHEN** a visitor opens `/en/#about`
+- **THEN** the page scrolls to the English About section
 
 ### Requirement: Lead and paragraphs
 The section SHALL show a semibold lead sentence followed by body paragraphs, including one that links to the owner's current education programme (opening in a new tab).

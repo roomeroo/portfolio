@@ -1,9 +1,14 @@
 ---
+// 404 único para ambos idiomas: texto en español con su línea en inglés (lang="en").
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Cursor from '../components/Cursor.astro';
+import { localizePath, useTranslations } from '../i18n/utils';
+
+const es = useTranslations('es');
+const en = useTranslations('en');
 ---
 
-<BaseLayout title="404 · Adrián Romero">
+<BaseLayout title="404 · Adrián Romero" locale="es">
 	<main class="flex min-h-[calc(100dvh-4rem)] flex-col justify-center sm:min-h-[calc(100dvh-5rem)] md:min-h-[calc(100dvh-6rem)] lg:min-h-[calc(100dvh-7rem)]">
 		<p class="font-mono text-xs font-medium text-accent-text sm:text-sm">// 404</p>
 
@@ -17,19 +22,38 @@ import Cursor from '../components/Cursor.astro';
 		</h1>
 
 		<p class="mt-8 max-w-xl text-lg font-semibold sm:text-xl">
-			Esta página no existe… o todavía no la he programado.
+			{es('notFound.message')}
 		</p>
 
-		<p class="mt-2 font-hand text-xl font-semibold text-accent-text">
-			perdido, pero con estilo :)
+		<p class="mt-2 max-w-xl text-text-secondary" lang="en">
+			{en('notFound.message')}
 		</p>
 
-		<a
-			href="/"
-			class="mt-10 w-max font-mono text-sm font-medium text-text-secondary underline underline-offset-4 hover:text-text focus-visible:text-text"
-		>
-			&larr; volver al inicio
-		</a>
+		<p class="mt-4 font-hand text-xl font-semibold text-accent-text">
+			{es('notFound.note')} <span class="text-text-secondary">/</span> <span lang="en">{en('notFound.note')}</span>
+		</p>
+
+		<ul class="mt-10 flex flex-col gap-3 font-mono text-sm font-medium text-text-secondary sm:flex-row sm:gap-6">
+			<li>
+				<a
+					href={localizePath('/', 'es')}
+					hreflang="es"
+					class="underline underline-offset-4 hover:text-text focus-visible:text-text"
+				>
+					&larr; {es('notFound.back')}
+				</a>
+			</li>
+			<li>
+				<a
+					href={localizePath('/', 'en')}
+					hreflang="en"
+					lang="en"
+					class="underline underline-offset-4 hover:text-text focus-visible:text-text"
+				>
+					&larr; {en('notFound.back')}
+				</a>
+			</li>
+		</ul>
 	</main>
 
 	<Cursor />

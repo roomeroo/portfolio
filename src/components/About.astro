@@ -1,9 +1,18 @@
 ---
-import { about } from '../data/about';
+import { about as aboutByLocale } from '../data/about';
+import { anchors } from '../i18n/routes';
+import type { Locale } from '../i18n/utils';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const about = aboutByLocale[locale];
 ---
 
 <section
-	id="sobre-mi"
+	id={anchors.about[locale]}
 	class="mt-16 border-t border-text-secondary/30 pt-8 sm:mt-20 md:mt-24 md:pt-10 lg:mt-28"
 >
 	<p class="font-mono text-xs font-medium text-accent-text sm:text-sm">// 01</p>

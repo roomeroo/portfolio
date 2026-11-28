@@ -1,17 +1,22 @@
 ---
 // Panel decorativo tipo terminal con el estado del perfil y el tema que estoy aprendiendo.
-import { profile } from '../data/profile';
+import { profile as profileByLocale } from '../data/profile';
+import { useTranslations, type Locale } from '../i18n/utils';
 
 interface Props {
+	locale: Locale;
 	available?: boolean;
 }
 
-const { available = profile.available } = Astro.props;
+const { locale } = Astro.props;
+const profile = profileByLocale[locale];
+const available = Astro.props.available ?? profile.available;
+const t = useTranslations(locale);
 
 const lines = [
-	{ key: 'disponible', value: available ? 'sí' : 'no' },
-	{ key: 'rol', value: profile.status.role },
-	{ key: 'ubicación', value: profile.status.location },
+	{ key: t('status.available'), value: available ? t('status.yes') : t('status.no') },
+	{ key: t('status.role'), value: profile.status.role },
+	{ key: t('status.location'), value: profile.status.location },
 ];
 
 const topics = profile.learningTopics;
@@ -30,7 +35,7 @@ const learningMinWidth = `${longestTopic + 2}ch`;
 				<dd class="text-text">{line.value}</dd>
 			</>
 		))}
-		<dt>aprendiendo</dt>
+		<dt>{t('status.learning')}</dt>
 		<dd class="whitespace-nowrap text-text" style={`min-width: ${learningMinWidth}`}>
 			<span class="sr-only">{topics.join(', ')}</span>
 			<span aria-hidden="true"><span data-status-typewriter data-topics={JSON.stringify(topics)}>{topics[0]}</span><span class="status-caret ml-1 text-accent-text">▍</span></span>
