@@ -15,10 +15,10 @@
 ## 3. Language switcher
 
 - [x] 3.1 Add the "es / en" switcher to the top bar with `hreflang`, `lang` and `aria-current` on the active locale
-- [ ] 3.2 Owner reviews the English copy
+- [x] 3.2 Owner reviews the English copy
 
 ## 4. Verify
 
 - [x] 4.1 Remove one `en` key temporarily and confirm `npm run check` fails, then restore it
-- [ ] 4.2 Manual check of `/` and `/en/` at <640px, 768px and 1024px+ (the switcher fits in the mobile top bar)
+- [x] 4.2 Manual check of `/` and `/en/` at <640px, 768px and 1024px+ (the switcher fits in the mobile top bar)
 - [x] 4.3 `npm run check` and `npm run build` pass; `dist/en/index.html` exists
