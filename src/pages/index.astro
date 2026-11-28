@@ -6,6 +6,7 @@ import Cursor from '../components/Cursor.astro';
 import Marquee from '../components/Marquee.astro';
 import StatusPanel from '../components/StatusPanel.astro';
 import { marqueeItems } from '../data/marqueeItems';
+import { profile } from '../data/profile';
 import foto from '../assets/foto.jpg';
 ---
 
@@ -21,7 +22,7 @@ import foto from '../assets/foto.jpg';
 				class="flex flex-col gap-3 font-mono text-xs font-medium sm:flex-row sm:items-start sm:justify-between sm:text-sm"
 			>
 				<p class="text-text-secondary">
-					backend developer · málaga, españa
+					{profile.role} · {profile.location}
 				</p>
 
 				<div class="flex flex-col gap-2 sm:items-end">
@@ -82,8 +83,8 @@ import foto from '../assets/foto.jpg';
 				</p>
 
 				<!-- Status -->
-				<div class="absolute right-0 top-0">
-					<StatusPanel />
+				<div class="absolute right-0 top-0 lg:-translate-y-16">
+					<StatusPanel available={profile.available} />
 				</div>
 
 				<!-- Nombre -->
@@ -140,7 +141,7 @@ import foto from '../assets/foto.jpg';
 				<p
 					class="mt-8 max-w-xl text-lg font-semibold sm:text-xl md:mt-10"
 				>
-					Creo software simple para resolver problemas complejos.
+					{profile.tagline}
 				</p>
 
 			</div>

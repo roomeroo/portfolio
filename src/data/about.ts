@@ -1,33 +1,46 @@
+import { profile } from './profile';
+
 export interface AboutFact {
 	label: string;
 	value: string;
 }
 
-export interface AboutEducation {
+export interface AboutLink {
 	text: string;
-	institution: string;
 	url: string;
+}
+
+// Párrafo con un enlace en medio, sin HTML crudo: before + link + after.
+export interface AboutLinkedParagraph {
+	before: string;
+	link: AboutLink;
+	after: string;
 }
 
 export const about = {
 	title: 'Sobre mí',
-	lead: 'Full-stack developer. Técnico Superior en DAM y en Desarrollo de Aplicaciones Web, con experiencia real en producción y ahora especializándome en Inteligencia Artificial y Big Data.',
+	lead: `${profile.role.charAt(0).toUpperCase()}${profile.role.slice(1)}. Me estoy especializando en Inteligencia Artificial y Big Data, y tengo experiencia real construyendo software full-stack en producción.`,
 	education: {
-		text: 'Curso de Especialización en Inteligencia Artificial y Big Data',
-		institution: 'CPIFP Alan Turing',
-		url: 'https://fpalanturing.es/ce-iabd/',
-	} satisfies AboutEducation,
+		before: 'He terminado 2º de DAM y el Certificado de Aplicaciones Web. Ahora empiezo el ',
+		link: {
+			text: 'Curso de Especialización en Inteligencia Artificial y Big Data',
+			url: 'https://fpalanturing.es/ce-iabd/',
+		},
+		after: ' en CPIFP Alan Turing.',
+	} satisfies AboutLinkedParagraph,
 	paragraphs: [
-		'Ya he trabajado 6 meses en Properly SL como desarrollador full-stack, con JMIX y Spring Boot en producción.',
-		'En el día a día uso Angular y Spring Boot, pero lo que más me interesa es el backend: quiero seguir profundizando en lenguajes como C y Go.',
-		'Sigo en Málaga, aunque no me importaría mudarme. Busco mi próxima oportunidad como desarrollador, y estoy abierto a colaborar en hackathons y proyectos.',
+		'Ya he trabajado 6 meses en Properly SL como desarrollador full-stack, con JMIX y Spring Boot en producción. Esa base me permite llevar un análisis de punta a punta: desde los datos hasta la aplicación que los muestra.',
+		'Mi foco ahora son los datos: Python, SQL y machine learning. Como interés secundario, me sigue tirando el bajo nivel y quiero profundizar en C y Go.',
+		'Sigo en Málaga, aunque no me importaría mudarme. Busco mi próxima oportunidad como data analyst, y estoy abierto a colaborar en hackathons y proyectos.',
 	],
 	facts: [
-		{ label: 'ubicación', value: 'málaga, españa (abierto a mudanza)' },
+		{ label: 'rol', value: profile.role },
+		{ label: 'ubicación', value: `${profile.location} (abierto a mudanza)` },
 		{ label: 'formación', value: 'técnico superior dam + cert. aplicaciones web' },
 		{ label: 'experiencia', value: '6 meses — properly sl (full-stack, jmix + spring boot)' },
-		{ label: 'stack actual', value: 'angular, spring boot' },
-		{ label: 'me interesa', value: 'backend — c, go' },
+		{ label: 'stack actual', value: 'python, sql · angular, spring boot' },
+		{ label: 'enfoque', value: `análisis de datos · ${profile.focus}` },
+		{ label: 'también me interesa', value: 'c, go' },
 		{ label: 'estado', value: 'buscando nueva oportunidad' },
 	] satisfies AboutFact[],
 };

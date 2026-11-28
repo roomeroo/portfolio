@@ -1,13 +1,13 @@
 // Genera los favicons de public/ a partir del monograma original (src/assets/logo-ar.png).
 // Uso: npm run favicons
 //
-// Recorta el monograma, lo pinta con el color de fondo del sitio sobre el verde
+// Recorta el monograma, lo pinta con el color de fondo del sitio sobre el rojo
 // acento y engrosa un poco el trazo en los tamaños pequeños para que se lea.
 import sharp from 'sharp';
 
 const SOURCE = 'src/assets/logo-ar.png';
 const OUT_DIR = 'public';
-const BG = '#D7FC40'; // --color-accent
+const BG = '#FF3B30'; // --color-accent
 const FG = '#161513'; // --color-background
 
 // fill: fracción del icono que ocupa el monograma

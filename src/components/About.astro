@@ -24,16 +24,12 @@ import { about } from '../data/about';
 
 			<div class="mt-6 flex max-w-xl flex-col gap-4 text-text/90">
 				<p>
-					He terminado 2º de DAM y el Certificado de Aplicaciones Web. Ahora empiezo el{' '}
-					<a
-						href={about.education.url}
+					{about.education.before}<a
+						href={about.education.link.url}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="underline underline-offset-4 hover:text-accent"
-					>
-						{about.education.text}
-					</a>{' '}
-					en {about.education.institution}.
+					>{about.education.link.text}</a>{about.education.after}
 				</p>
 				{about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
 			</div>

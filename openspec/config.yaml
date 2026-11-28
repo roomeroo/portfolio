@@ -1,0 +1,71 @@
+schema: spec-driven
+
+# Project context: constraints an agent cannot infer by reading the code.
+context: |
+  Personal portfolio of Adrián Romero (Málaga, Spain). Goal: land a job; primary
+  positioning is DATA ANALYST, backed by real full-stack experience (Angular,
+  Spring Boot, JMIX). The site must stay visually striking and "alive"
+  (scramble name, animated marquee, custom cursor, status panel) even though the
+  target role is data: it doubles as a showcase of front-end and back-end skill.
+
+  Hard constraints:
+  - Zero hosting cost. Target: Cloudflare Pages (free plan). Any server-side
+    logic MUST be a Cloudflare Pages Function on the free tier; no paid services.
+  - Static-first: Astro static output. No UI framework (React/Vue/Svelte) unless
+    a change justifies it in design.md; client behaviour is small vanilla TS
+    scripts imported from Astro components.
+  - Bilingual site once `add-i18n` lands: Spanish is default (no URL prefix),
+    English under /en/. Every user-visible string and content entry MUST exist
+    in both locales.
+  - Accessibility is non-negotiable: every animation honours
+    prefers-reduced-motion, decorative elements are aria-hidden, visible
+    focus styles, semantic landmarks.
+  - Real content is not available yet. Placeholder content MUST be marked
+    draft so it never ships to production; never invent facts about the owner
+    (employers, dates, certificates) and present them as real.
+  - Visual identity is fixed: dark background #161513, accent #FF3B30, fonts
+    Archivo (display), IBM Plex Sans (body), JetBrains Mono (mono/labels),
+    Caveat (handwritten notes). Lowercase mono labels and "// NN" section
+    indexes are part of the style.
+  - Home section order (final): hero+marquee, // 01 about, // 02 projects,
+    // 03 experience, // 04 certificates, // 05 contact.
+  - Astro 7 + Tailwind 4: check https://docs.astro.build for current APIs
+    (content collections loaders, i18n routing) before coding; do not rely on
+    memory of older Astro versions.
+  - Recommended change order: reposition-data-profile, setup-cloudflare-deploy,
+    add-i18n, add-projects-section, add-experience-section,
+    add-certificates-section, add-contact-section, add-cv-download,
+    add-seo-and-analytics, add-contact-form.
+
+  Owner decisions already taken (2026-11-27), do not re-ask:
+  - Role title everywhere: "data analyst & full-stack developer".
+  - Hero tagline stays "Creo software simple para resolver problemas complejos."
+  - Marquee: keep aws, kubernetes, c++; remove kotlin, react; add python, sql,
+    pandas, numpy, jupyter, machine learning, big data; never power bi.
+  - Production URL: https://adrian-romero.pages.dev (Pages project "adrian-romero").
+  - Contact: add-contact-section ships direct links + footer only (no backend).
+    The form (Pages Function, Turnstile, Resend) is the separate, last change
+    add-contact-form.
+  - REWE digital (Cologne) was an internship (FCT/Erasmus), not employment.
+  - In scope: i18n, projects, experience, certificates, CV PDF, SEO + analytics.
+  - Still pending from the owner: About copy review, English copy review, real
+    projects/certificates/experience dates, CV PDFs, Cloudflare dashboard setup.
+
+rules:
+  proposal:
+    - Write in English; quote user-facing copy in Spanish (and English when i18n exists).
+    - Always state what is out of scope.
+  specs:
+    - Describe observable behaviour (what a visitor sees/does), not component names.
+  design:
+    - Justify any new dependency and confirm it is free and works on Cloudflare Pages.
+  tasks:
+    - Every change ends with tasks running `npm run check` and `npm run build` with no errors.
+    - Include a manual check at mobile (<640px), md (768px) and lg (1024px+) widths when layout changes.
+    - Tasks that need real owner content are explicit "owner provides X" tasks, never invented data.
+
+operations:
+  apply:
+    guidance:
+      - Start the dev server with `astro dev --background` (see CLAUDE.md).
+      - Keep the existing code style (tabs, Spanish code comments are fine).
