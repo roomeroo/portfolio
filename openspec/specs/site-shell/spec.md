@@ -21,11 +21,11 @@ Every page SHALL declare its content language on the root element and SHALL set 
 - **THEN** the document has `lang="es"` and the title "Adrián Romero"
 
 ### Requirement: Visual theme
-The site SHALL use a dark theme with background `#161513`, primary text `#ffffff`, secondary text `#9CA3AF` and accent `#FF3B30`, exposed as reusable theme tokens.
+The site SHALL use a dark theme with background `#161513`, primary text `#ffffff`, secondary text `#9CA3AF`, accent `#D72A20` and an accent-text variant `#F23A2F` for small red text (AA contrast), exposed as reusable theme tokens.
 
 #### Scenario: Theme applied
 - **WHEN** any page renders
-- **THEN** the body background is `#161513`, body text is white, and accent elements use `#FF3B30`
+- **THEN** the body background is `#161513`, body text is white, large accent elements use `#D72A20` and small red text uses `#F23A2F`
 
 ### Requirement: Typography
 The site SHALL self-host its fonts (no third-party font CDN) and use Archivo for display headings, IBM Plex Sans for body text, JetBrains Mono for labels/metadata and Caveat for handwritten annotations.

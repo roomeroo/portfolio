@@ -6,7 +6,7 @@ import { about } from '../data/about';
 	id="sobre-mi"
 	class="mt-16 border-t border-text-secondary/30 pt-8 sm:mt-20 md:mt-24 md:pt-10 lg:mt-28"
 >
-	<p class="font-mono text-xs font-medium text-accent sm:text-sm">// 01</p>
+	<p class="font-mono text-xs font-medium text-accent-text sm:text-sm">// 01</p>
 
 	<div class="mt-6 grid gap-10 md:grid-cols-12 md:gap-8">
 
@@ -28,7 +28,7 @@ import { about } from '../data/about';
 						href={about.education.link.url}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="underline underline-offset-4 hover:text-accent"
+						class="underline underline-offset-4 hover:text-accent-text"
 					>{about.education.link.text}</a>{about.education.after}
 				</p>
 				{about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}

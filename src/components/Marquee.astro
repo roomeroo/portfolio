@@ -62,20 +62,20 @@ const track = [...selected, ...selected];
 			<>
 				{item.type === 'text' ? (
 					<span
-						class="font-mono text-xs font-medium uppercase tracking-wide text-background"
+						class="font-mono text-xs font-medium uppercase tracking-wide text-text"
 						aria-hidden={i >= selected.length ? 'true' : undefined}
 					>
 						{item.label}
 					</span>
 				) : (
 					<span
-						class="inline-flex h-6 w-6 shrink-0 text-background [&_svg]:h-full [&_svg]:w-full"
+						class="inline-flex h-6 w-6 shrink-0 text-text [&_svg]:h-full [&_svg]:w-full"
 						aria-label={item.label}
 						aria-hidden={i >= selected.length ? 'true' : undefined}
 						set:html={item.svg}
 					/>
 				)}
-				<span class="font-mono text-xs font-medium text-background/60" aria-hidden="true">
+				<span class="font-mono text-xs font-medium text-text/60" aria-hidden="true">
 					//
 				</span>
 			</>

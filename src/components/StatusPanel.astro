@@ -22,7 +22,7 @@ const learningMinWidth = `${longestTopic + 2}ch`;
 ---
 
 <div class="hidden rounded-md border border-accent/40 bg-background px-4 py-3 font-mono text-xs text-text-secondary lg:block">
-	<p class="text-accent">// status</p>
+	<p class="text-accent-text">// status</p>
 	<dl class="mt-1 grid grid-cols-[auto_auto] gap-x-3">
 		{lines.map((line) => (
 			<>
@@ -33,7 +33,7 @@ const learningMinWidth = `${longestTopic + 2}ch`;
 		<dt>aprendiendo</dt>
 		<dd class="whitespace-nowrap text-text" style={`min-width: ${learningMinWidth}`}>
 			<span class="sr-only">{topics.join(', ')}</span>
-			<span aria-hidden="true"><span data-status-typewriter data-topics={JSON.stringify(topics)}>{topics[0]}</span><span class="status-caret ml-1 text-accent">▍</span></span>
+			<span aria-hidden="true"><span data-status-typewriter data-topics={JSON.stringify(topics)}>{topics[0]}</span><span class="status-caret ml-1 text-accent-text">▍</span></span>
 		</dd>
 	</dl>
 </div>

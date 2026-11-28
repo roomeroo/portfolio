@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Cursor from '../components/Cursor.astro';
+---
+
+<BaseLayout title="404 · Adrián Romero">
+	<main class="flex min-h-[calc(100dvh-4rem)] flex-col justify-center sm:min-h-[calc(100dvh-5rem)] md:min-h-[calc(100dvh-6rem)] lg:min-h-[calc(100dvh-7rem)]">
+		<p class="font-mono text-xs font-medium text-accent-text sm:text-sm">// 404</p>
+
+		<!-- Reutiliza el scramble del hero (scripts/scramble.ts busca #hero-name) -->
+		<h1
+			id="hero-name"
+			data-scramble="404"
+			class="mt-4 font-display text-[length:min(40vw,12rem)] font-bold uppercase leading-[0.9] text-accent md:text-[length:min(30vw,16rem)]"
+		>
+			404
+		</h1>
+
+		<p class="mt-8 max-w-xl text-lg font-semibold sm:text-xl">
+			Esta página no existe… o todavía no la he programado.
+		</p>
+
+		<p class="mt-2 font-hand text-xl font-semibold text-accent-text">
+			perdido, pero con estilo :)
+		</p>
+
+		<a
+			href="/"
+			class="mt-10 w-max font-mono text-sm font-medium text-text-secondary underline underline-offset-4 hover:text-text focus-visible:text-text"
+		>
+			&larr; volver al inicio
+		</a>
+	</main>
+
+	<Cursor />
+
+	<script>
+		import '../scripts/scramble';
+	</script>
+</BaseLayout>

@@ -13,7 +13,10 @@
 
 @theme {
   --color-background: #161513;
-  --color-accent: #FF3B30;
+  /* Rojo de marca: elementos grandes (nombre, bordes, marquee, favicon). */
+  --color-accent: #D72A20;
+  /* Variante para texto pequeño en rojo: mantiene contraste AA (4.7:1) sobre el fondo. */
+  --color-accent-text: #F23A2F;
   --color-text: #ffffff;
   --color-text-secondary: #9CA3AF;
 

@@ -7,7 +7,7 @@ import sharp from 'sharp';
 
 const SOURCE = 'src/assets/logo-ar.png';
 const OUT_DIR = 'public';
-const BG = '#FF3B30'; // --color-accent
+const BG = '#D72A20'; // --color-accent
 const FG = '#161513'; // --color-background
 
 // fill: fracción del icono que ocupa el monograma

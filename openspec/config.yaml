@@ -23,7 +23,7 @@ context: |
   - Real content is not available yet. Placeholder content MUST be marked
     draft so it never ships to production; never invent facts about the owner
     (employers, dates, certificates) and present them as real.
-  - Visual identity is fixed: dark background #161513, accent #FF3B30, fonts
+  - Visual identity is fixed: dark background #161513, accent #D72A20 (small red text: #F23A2F for AA contrast), fonts
     Archivo (display), IBM Plex Sans (body), JetBrains Mono (mono/labels),
     Caveat (handwritten notes). Lowercase mono labels and "// NN" section
     indexes are part of the style.
