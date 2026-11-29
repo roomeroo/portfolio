@@ -9,4 +9,5 @@ export const routes = {
 // Anclas de las secciones de la home (#sobre-mi / #about).
 export const anchors = {
 	about: { es: 'sobre-mi', en: 'about' },
+	projects: { es: 'proyectos', en: 'projects' },
 } as const satisfies Record<string, Record<Locale, string>>;

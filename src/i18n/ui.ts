@@ -29,6 +29,25 @@ const es = {
 	'status.location': 'ubicación',
 	'status.learning': 'aprendiendo',
 
+	// Proyectos
+	'projects.title': 'Proyectos',
+	'projects.back': '← volver a proyectos',
+	'projects.draft': 'borrador',
+	'projects.role': 'rol',
+	'projects.year': 'año',
+	'projects.category': 'categoría',
+	'projects.stack': 'stack',
+	'projects.repo': 'repositorio',
+	'projects.demo': 'demo',
+	'projects.cover': 'portada',
+	'carousel.prev': 'Imagen anterior',
+	'carousel.next': 'Imagen siguiente',
+	'category.data': 'datos',
+	'category.full-stack': 'full-stack',
+	'category.backend': 'backend',
+	'category.frontend': 'frontend',
+	'category.ai': 'ia',
+
 	// 404
 	'notFound.message': 'Esta página no existe… o todavía no la he programado.',
 	'notFound.note': 'perdido, pero con estilo :)',
@@ -52,6 +71,25 @@ const en = {
 	'status.role': 'role',
 	'status.location': 'location',
 	'status.learning': 'learning',
+
+	// Projects
+	'projects.title': 'Projects',
+	'projects.back': '← back to projects',
+	'projects.draft': 'draft',
+	'projects.role': 'role',
+	'projects.year': 'year',
+	'projects.category': 'category',
+	'projects.stack': 'stack',
+	'projects.repo': 'repository',
+	'projects.demo': 'demo',
+	'projects.cover': 'cover',
+	'carousel.prev': 'Previous image',
+	'carousel.next': 'Next image',
+	'category.data': 'data',
+	'category.full-stack': 'full-stack',
+	'category.backend': 'backend',
+	'category.frontend': 'frontend',
+	'category.ai': 'ai',
 
 	// 404
 	'notFound.message': "This page doesn't exist… or I haven't built it yet.",

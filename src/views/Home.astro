@@ -6,6 +6,7 @@ import About from '../components/About.astro';
 import Cursor from '../components/Cursor.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import Marquee from '../components/Marquee.astro';
+import Projects from '../components/Projects.astro';
 import StatusPanel from '../components/StatusPanel.astro';
 import { marqueeItems } from '../data/marqueeItems';
 import { profile as profileByLocale } from '../data/profile';
@@ -173,6 +174,8 @@ const t = useTranslations(locale);
 	</div>
 
 	<About locale={locale} />
+
+	<Projects locale={locale} />
 
 	<Cursor />
 

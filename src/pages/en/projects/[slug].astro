@@ -1,0 +1,18 @@
+---
+import { assertLocalePairs, entrySlug, getPublished } from '../../../content/utils';
+import { locales } from '../../../i18n/utils';
+import ProjectDetail from '../../../views/ProjectDetail.astro';
+
+export async function getStaticPaths() {
+	await assertLocalePairs('projects', locales);
+	const projects = await getPublished('projects', 'en');
+	return projects.map((project) => ({
+		params: { slug: entrySlug(project.id) },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectDetail project={project} locale="en" />

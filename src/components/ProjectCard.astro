@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { entrySlug } from '../content/utils';
+import { localizePath, useTranslations, type Locale } from '../i18n/utils';
+import type { UiKey } from '../i18n/ui';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+	locale: Locale;
+}
+
+const MAX_CHIPS = 5;
+
+const { project, locale } = Astro.props;
+const { data } = project;
+const t = useTranslations(locale);
+const href = localizePath(`/proyectos/${entrySlug(project.id)}`, locale);
+const chips = data.stack.slice(0, MAX_CHIPS);
+const extra = data.stack.length - chips.length;
+const thumbs = data.images.slice(0, 3);
+const showDraft = import.meta.env.DEV && data.draft;
+---
+
+<a
+	href={href}
+	class="group flex h-full flex-col gap-4 overflow-hidden rounded-md border border-text-secondary/30 p-5 transition-colors hover:border-accent focus-visible:border-accent"
+>
+	{data.cover && (
+		<Image
+			src={data.cover}
+			alt={data.coverAlt ?? ''}
+			width={800}
+			loading="lazy"
+			class="aspect-video w-full rounded-sm object-cover"
+		/>
+	)}
+
+	<div class="flex flex-1 gap-5">
+	<div class="flex min-w-0 flex-1 flex-col gap-4">
+	<div class="flex items-center justify-between gap-3 font-mono text-xs text-text-secondary">
+		<span class="text-accent-text">{t(`category.${data.category}` as UiKey)}</span>
+		<span class="flex items-center gap-2">
+			{showDraft && (
+				<span class="rounded-sm border border-accent px-1.5 py-0.5 text-accent-text">
+					{t('projects.draft')}
+				</span>
+			)}
+			<span>{data.year}</span>
+		</span>
+	</div>
+
+	<h3 class="font-display text-2xl font-bold uppercase leading-[0.95] sm:text-3xl">
+		{data.title}
+	</h3>
+
+	<p class="text-text/90">{data.summary}</p>
+
+	<ul class="mt-auto flex flex-wrap gap-2 font-mono text-xs" aria-label={t('projects.stack')}>
+		{chips.map((item) => (
+			<li class="rounded-sm border border-text-secondary/30 px-2 py-0.5">{item}</li>
+		))}
+		{extra > 0 && <li class="px-1 py-0.5 text-text-secondary">+{extra}</li>}
+	</ul>
+
+	<span
+		class="font-mono text-sm text-accent-text transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+		aria-hidden="true">→</span
+	>
+	</div>
+
+	{thumbs.length > 0 && (
+		<div class="relative hidden w-28 shrink-0 sm:block lg:w-36" aria-hidden="true">
+			{thumbs.map((img, i) => (
+				<Image
+					src={img.src}
+					alt=""
+					width={320}
+					loading="lazy"
+					style={`--i:${i}`}
+					class="thumb absolute right-0 aspect-[4/3] w-24 rounded-sm border border-text-secondary/40 object-cover shadow-lg transition-all duration-300 lg:w-28"
+				/>
+			))}
+		</div>
+	)}
+	</div>
+</a>
+
+<style>
+	/* Pila de fotos: en reposo asoman apiladas; en hover/focus se abren y crecen. */
+	.thumb {
+		top: calc(var(--i) * 1.25rem);
+		transform: rotate(calc((var(--i) - 1) * 3deg));
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.group:hover) .thumb,
+		:global(.group:focus-visible) .thumb {
+			top: calc(var(--i) * 2.75rem);
+			transform: translateX(-0.5rem) scale(1.18) rotate(calc((var(--i) - 1) * -2deg));
+			z-index: 10;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global(.group:hover) .thumb,
+		:global(.group:focus-visible) .thumb {
+			border-color: var(--color-accent);
+		}
+	}
+</style>
