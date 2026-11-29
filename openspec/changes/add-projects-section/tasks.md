@@ -21,7 +21,7 @@
 - [x] 4.1 `npm run build`: confirm no placeholder project appears in `dist/` (search for "[placeholder]")
 - [x] 4.2 Dev server: placeholders are visible with the draft badge
 - [x] 4.3 Break the schema on purpose (bad category) and confirm the build fails naming the file, then revert
-- [ ] 4.4 Manual check at <640px, 768px and 1024px+, keyboard navigation and reduced motion
+- [x] 4.4 Manual check at <640px, 768px and 1024px+, keyboard navigation and reduced motion
 - [x] 4.5 `npm run check` and `npm run build` pass
 
 ## 5. Real content (owner)
