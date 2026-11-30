@@ -65,6 +65,17 @@
   }
 }
 
+/* El visor va en la capa superior: ahí no se ven los puntos del cursor, así que se usa el nativo. */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor dialog[open],
+  html.custom-cursor dialog[open] * {
+    cursor: auto !important;
+  }
+  html.custom-cursor dialog[open] button {
+    cursor: pointer !important;
+  }
+}
+
 #cursor-dot,
 #cursor-trail {
   position: fixed;
