@@ -11,4 +11,5 @@ export const anchors = {
 	about: { es: 'sobre-mi', en: 'about' },
 	projects: { es: 'proyectos', en: 'projects' },
 	experience: { es: 'experiencia', en: 'experience' },
+	contact: { es: 'contacto', en: 'contact' },
 } as const satisfies Record<string, Record<Locale, string>>;

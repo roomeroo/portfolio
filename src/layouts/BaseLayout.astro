@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Footer from '../components/Footer.astro';
 import { defaultLocale, locales, type Locale } from '../i18n/utils';
 
 interface Props {
@@ -39,6 +40,8 @@ const absolute = (path: string) => new URL(path, Astro.site).href;
 	</head>
 
 	<body class="px-6 py-8 sm:px-10 sm:py-10 md:px-16 md:py-12 lg:px-24 lg:py-14">
+		<div id="top" tabindex="-1"></div>
 		<slot />
+		<Footer locale={locale} />
 	</body>
 </html>

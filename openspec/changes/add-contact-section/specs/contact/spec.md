@@ -31,3 +31,14 @@ The section SHALL list email (mailto), LinkedIn and GitHub links as large, clear
 #### Scenario: No JavaScript
 - **WHEN** JavaScript is disabled
 - **THEN** every link in the section still works
+
+### Requirement: Copy email to clipboard
+The email row SHALL show a copy button on hover or keyboard focus (always visible on devices without hover) that copies the address to the clipboard and briefly confirms it. The button SHALL only appear when the browser supports the clipboard API; the mailto link remains the baseline.
+
+#### Scenario: Copy
+- **WHEN** a visitor activates the copy button
+- **THEN** the email address is copied and a short "copied" confirmation is shown
+
+#### Scenario: No JavaScript
+- **WHEN** JavaScript is disabled
+- **THEN** the button is hidden and the mailto link still works

@@ -11,6 +11,12 @@ export interface Profile {
 	learningTopics: string[];
 	focus: string;
 	available: boolean;
+	// Enlaces de contacto: los usan el top bar y la sección de contacto.
+	contact: {
+		email: string;
+		linkedin: string;
+		github: string;
+	};
 	// Versiones cortas para el panel de estado (hay poco ancho).
 	status: {
 		role: string;
@@ -33,6 +39,11 @@ export const profile = {
 		],
 		focus: 'machine learning & big data',
 		available: true,
+		contact: {
+			email: 'adrian.romero.dev@gmail.com',
+			linkedin: 'https://www.linkedin.com/in/adrian-romero-maldonado/',
+			github: 'https://github.com/roomeroo',
+		},
 		status: {
 			role: 'data · full-stack',
 			location: 'málaga',
@@ -52,6 +63,11 @@ export const profile = {
 		],
 		focus: 'machine learning & big data',
 		available: true,
+		contact: {
+			email: 'adrian.romero.dev@gmail.com',
+			linkedin: 'https://www.linkedin.com/in/adrian-romero-maldonado/',
+			github: 'https://github.com/roomeroo',
+		},
 		status: {
 			role: 'data · full-stack',
 			location: 'málaga',

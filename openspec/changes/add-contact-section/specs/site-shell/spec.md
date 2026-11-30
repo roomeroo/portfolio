@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Site footer
-Every page SHALL end with a footer showing "© <current year> Adrián Romero", a localised "hecho con Astro" / "built with Astro" note, and a back-to-top link. The back-to-top link scrolls smoothly unless the visitor prefers reduced motion.
+Every page SHALL end with a footer showing "© <current year> Adrián Romero", and a localised back-to-top link. The back-to-top link scrolls smoothly unless the visitor prefers reduced motion.
 
 #### Scenario: Back to top
 - **WHEN** a visitor activates the back-to-top link

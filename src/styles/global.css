@@ -27,6 +27,16 @@
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  #top:focus {
+    outline: none;
+  }
+
   * {
     margin: 0;
     padding: 0;

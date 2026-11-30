@@ -61,6 +61,19 @@ const es = {
 	'duration.month.one': '{n} mes',
 	'duration.month.other': '{n} meses',
 
+	// Contacto
+	'contact.heading': '¿Hablamos?',
+	'contact.intro': 'Si tienes un proyecto, una oferta o simplemente una pregunta, escríbeme: respondo a todo.',
+	'contact.links': 'Enlaces de contacto',
+	'contact.email': 'email',
+	'contact.copy': 'copiar email',
+	'contact.copied': 'copiado',
+	'contact.linkedin': 'linkedin',
+	'contact.github': 'github',
+
+	// Footer
+	'footer.backToTop': 'volver arriba ↑',
+
 	// 404
 	'notFound.message': 'Esta página no existe… o todavía no la he programado.',
 	'notFound.note': 'perdido, pero con estilo :)',
@@ -116,6 +129,19 @@ const en = {
 	'duration.year.other': '{n} yrs',
 	'duration.month.one': '{n} mo',
 	'duration.month.other': '{n} mos',
+
+	// Contact
+	'contact.heading': "Let's talk?",
+	'contact.intro': 'Got a project, a job offer or just a question? Write to me: I answer everything.',
+	'contact.links': 'Contact links',
+	'contact.email': 'email',
+	'contact.copy': 'copy email',
+	'contact.copied': 'copied',
+	'contact.linkedin': 'linkedin',
+	'contact.github': 'github',
+
+	// Footer
+	'footer.backToTop': 'back to top ↑',
 
 	// 404
 	'notFound.message': "This page doesn't exist… or I haven't built it yet.",

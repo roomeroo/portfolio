@@ -218,7 +218,9 @@ function scrambleLine(el: HTMLElement) {
 // INICIALIZAR
 // ============================================
 
-const heroNameEl = document.getElementById('hero-name');
+// Elementos que se animan al cargar y se re-dividen en líneas según el ancho
+// (el nombre del hero y el 404). Los que llevan `data-scramble-on` van aparte.
+const heroNameEl = document.querySelector('[data-scramble]:not([data-scramble-on])');
 
 if (heroNameEl instanceof HTMLElement) {
 	// Const con tipo fijo: TypeScript pierde el narrowing dentro de closures.
@@ -257,3 +259,47 @@ if (heroNameEl instanceof HTMLElement) {
 		}, 150);
 	});
 }
+
+
+
+// ============================================
+// SCRAMBLE AL ENTRAR EN PANTALLA
+// ============================================
+// `data-scramble-on="visible"`: el texto ya está en el HTML (legible sin JS) y
+// se anima una sola vez la primera vez que el elemento aparece en el viewport.
+// Sin división en líneas: se usa para títulos cortos.
+
+function initOnVisible(el: HTMLElement) {
+	const text = el.dataset.scramble?.trim() ?? '';
+
+	if (!text || prefersReducedMotion()) return;
+	if (!('IntersectionObserver' in window)) return;
+
+	const observer = new IntersectionObserver(
+		(entries) => {
+			if (!entries.some((entry) => entry.isIntersecting)) return;
+
+			observer.disconnect();
+
+			// Igual que en el hero: el texto real para lectores de pantalla,
+			// y el span animado oculto para ellos.
+			el.setAttribute('aria-label', text);
+			el.textContent = '';
+
+			const span = document.createElement('span');
+			span.setAttribute('aria-hidden', 'true');
+			span.dataset.scrambleLine = text;
+			span.textContent = text;
+			el.appendChild(span);
+
+			scrambleLine(span);
+		},
+		{ threshold: 0.5 }
+	);
+
+	observer.observe(el);
+}
+
+document
+	.querySelectorAll<HTMLElement>('[data-scramble][data-scramble-on="visible"]')
+	.forEach(initOnVisible);
