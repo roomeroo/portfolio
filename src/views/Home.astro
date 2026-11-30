@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import About from '../components/About.astro';
+import Certificates from '../components/Certificates.astro';
 import Contact from '../components/Contact.astro';
 import Cursor from '../components/Cursor.astro';
 import Experience from '../components/Experience.astro';
@@ -180,6 +181,8 @@ const t = useTranslations(locale);
 	<Projects locale={locale} />
 
 	<Experience locale={locale} />
+
+	<Certificates locale={locale} />
 
 	<Contact locale={locale} />
 

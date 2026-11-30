@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import { getPublished } from '../content/utils';
+import { formatMonth } from '../i18n/dates';
+import { anchors } from '../i18n/routes';
+import { useTranslations, type Locale } from '../i18n/utils';
+
+interface Props {
+	locale: Locale;
+}
+
+const MAX_CHIPS = 4;
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+// "Ahora" es la fecha del build: el estado de caducado se refresca en cada despliegue.
+const now = new Date();
+
+// Más reciente primero.
+const certificates = (await getPublished('certificates', locale)).sort(
+	(a, b) => b.data.issued.valueOf() - a.data.issued.valueOf(),
+);
+const showDraft = import.meta.env.DEV;
+---
+
+{certificates.length > 0 && (
+	<section
+		id={anchors.certificates[locale]}
+		class="mt-16 border-t border-text-secondary/30 pt-8 sm:mt-20 md:mt-24 md:pt-10 lg:mt-28"
+	>
+		<p class="font-mono text-xs font-medium text-accent-text sm:text-sm">// 04</p>
+
+		<h2
+			class="mt-6 font-display text-4xl font-bold uppercase leading-[0.9] sm:text-5xl lg:text-6xl"
+		>
+			{t('certificates.title')}
+		</h2>
+
+		<ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{certificates.map(({ data }) => {
+				const expired = data.expires !== undefined && data.expires < now;
+				const chips = data.skills.slice(0, MAX_CHIPS);
+				const Tag = data.url ? 'a' : 'div';
+				const linkProps = data.url
+					? {
+							href: data.url,
+							target: '_blank',
+							rel: 'noopener noreferrer',
+							'aria-label': t('certificates.verify').replace('{name}', data.name),
+						}
+					: {};
+
+				return (
+					<li>
+						<Tag
+							{...linkProps}
+							class:list={[
+								'flex h-full flex-col gap-4 rounded-md border border-text-secondary/30 p-5 transition-colors',
+								data.url && 'group hover:border-accent focus-visible:border-accent',
+							]}
+						>
+							<div class="flex items-start justify-between gap-3 font-mono text-xs text-text-secondary">
+								<span class="flex items-center gap-2">
+									{data.logo && (
+										<Image
+											src={data.logo}
+											alt={data.logoAlt ?? ''}
+											height={32}
+											loading="lazy"
+											class="h-6 w-auto"
+										/>
+									)}
+									<span class="text-accent-text">{data.issuer}</span>
+								</span>
+								<span class="flex flex-wrap items-center justify-end gap-2">
+									{showDraft && data.draft && (
+										<span class="rounded-sm border border-accent px-1.5 py-0.5 text-accent-text">
+											{t('certificates.draft')}
+										</span>
+									)}
+									{expired && (
+										<span class="rounded-sm border border-text-secondary/60 px-1.5 py-0.5">
+											{t('certificates.expired')}
+										</span>
+									)}
+								</span>
+							</div>
+
+							<h3 class="font-display text-xl font-bold uppercase leading-[0.95] sm:text-2xl">
+								{data.name}
+							</h3>
+
+							<p class="font-mono text-xs text-text-secondary">
+								{t('certificates.issued')} {formatMonth(data.issued, locale)}
+								{data.expires && (
+									<span> · {t('certificates.expires')} {formatMonth(data.expires, locale)}</span>
+								)}
+								{data.credentialId && (
+									<span class="block">{t('certificates.credential')}: {data.credentialId}</span>
+								)}
+							</p>
+
+							{chips.length > 0 && (
+								<ul class="mt-auto flex flex-wrap gap-2 font-mono text-xs" aria-label={t('certificates.skills')}>
+									{chips.map((item) => (
+										<li class="rounded-sm border border-text-secondary/30 px-2 py-0.5">{item.toLowerCase()}</li>
+									))}
+								</ul>
+							)}
+
+							{data.url && (
+								<span
+									class="font-mono text-sm text-accent-text"
+									aria-hidden="true"
+								>
+									{t('certificates.verifyLabel')}
+									<span class="inline-block transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1">↗</span>
+								</span>
+							)}
+						</Tag>
+					</li>
+				);
+			})}
+		</ul>
+	</section>
+)}

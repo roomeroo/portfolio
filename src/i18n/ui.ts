@@ -61,6 +61,17 @@ const es = {
 	'duration.month.one': '{n} mes',
 	'duration.month.other': '{n} meses',
 
+	// Certificados
+	'certificates.title': 'Certificados',
+	'certificates.draft': 'borrador',
+	'certificates.issued': 'emitido',
+	'certificates.expires': 'caduca',
+	'certificates.expired': 'caducado',
+	'certificates.credential': 'id',
+	'certificates.skills': 'competencias',
+	'certificates.verify': 'Verificar {name}',
+	'certificates.verifyLabel': 'verificar',
+
 	// Contacto
 	'contact.heading': '¿Hablamos?',
 	'contact.intro': 'Si tienes un proyecto, una oferta o simplemente una pregunta, escríbeme: respondo a todo.',
@@ -129,6 +140,17 @@ const en = {
 	'duration.year.other': '{n} yrs',
 	'duration.month.one': '{n} mo',
 	'duration.month.other': '{n} mos',
+
+	// Certificates
+	'certificates.title': 'Certificates',
+	'certificates.draft': 'draft',
+	'certificates.issued': 'issued',
+	'certificates.expires': 'expires',
+	'certificates.expired': 'expired',
+	'certificates.credential': 'id',
+	'certificates.skills': 'skills',
+	'certificates.verify': 'Verify {name}',
+	'certificates.verifyLabel': 'verify',
 
 	// Contact
 	'contact.heading': "Let's talk?",

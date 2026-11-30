@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/utils';
 
-type CollectionName = 'projects' | 'experience';
+type CollectionName = 'projects' | 'experience' | 'certificates';
 
 // Slug sin el prefijo de idioma: "es/dashboard-ventas" -> "dashboard-ventas".
 export const entrySlug = (id: string) => id.split('/').slice(1).join('/');

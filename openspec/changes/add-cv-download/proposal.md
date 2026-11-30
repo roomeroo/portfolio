@@ -23,5 +23,5 @@ _None._
 
 ## Impact
 
-- New `public/cv/` (owner-provided PDFs), a small build-time check for file existence, top bar and contact section markup, and dictionary keys.
+- New `public/cv/` (owner-provided PDFs), a small build-time check for file existence, a `/cv/*` revalidation rule in `public/_headers` so a replaced CV is served immediately, top bar and contact section markup, and dictionary keys.
 - Depends on `add-i18n` and `add-contact-section`.

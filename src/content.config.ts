@@ -51,4 +51,27 @@ const experience = defineCollection({
 		}),
 });
 
-export const collections = { projects, experience };
+// Un archivo por idioma: src/content/certificates/<locale>/<slug>.md. Solo frontmatter.
+const certificates = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/certificates' }),
+	schema: ({ image }) =>
+		z
+			.object({
+				name: z.string(),
+				issuer: z.string(),
+				issued: z.coerce.date(),
+				expires: z.coerce.date().optional(),
+				credentialId: z.string().optional(),
+				url: z.url().optional(),
+				skills: z.array(z.string()).default([]),
+				logo: image().optional(),
+				logoAlt: z.string().optional(),
+				draft: z.boolean().default(false),
+			})
+			.refine((d) => !d.logo || d.logoAlt, {
+				message: 'logoAlt es obligatorio cuando hay logo',
+				path: ['logoAlt'],
+			}),
+});
+
+export const collections = { projects, experience, certificates };
