@@ -48,6 +48,19 @@ const es = {
 	'category.frontend': 'frontend',
 	'category.ai': 'ia',
 
+	// Experiencia
+	'experience.title': 'Experiencia',
+	'experience.present': 'actualidad',
+	'experience.draft': 'borrador',
+	'experience.kind.work': 'trabajo',
+	'experience.kind.internship': 'prácticas',
+	'experience.kind.education': 'formación',
+	'experience.stack': 'tecnologías',
+	'duration.year.one': '{n} año',
+	'duration.year.other': '{n} años',
+	'duration.month.one': '{n} mes',
+	'duration.month.other': '{n} meses',
+
 	// 404
 	'notFound.message': 'Esta página no existe… o todavía no la he programado.',
 	'notFound.note': 'perdido, pero con estilo :)',
@@ -90,6 +103,19 @@ const en = {
 	'category.backend': 'backend',
 	'category.frontend': 'frontend',
 	'category.ai': 'ai',
+
+	// Experience
+	'experience.title': 'Experience',
+	'experience.present': 'present',
+	'experience.draft': 'draft',
+	'experience.kind.work': 'work',
+	'experience.kind.internship': 'internship',
+	'experience.kind.education': 'education',
+	'experience.stack': 'stack',
+	'duration.year.one': '{n} yr',
+	'duration.year.other': '{n} yrs',
+	'duration.month.one': '{n} mo',
+	'duration.month.other': '{n} mos',
 
 	// 404
 	'notFound.message': "This page doesn't exist… or I haven't built it yet.",

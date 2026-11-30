@@ -30,4 +30,25 @@ const projects = defineCollection({
 			}),
 });
 
-export const collections = { projects };
+// Un archivo por idioma: src/content/experience/<locale>/<slug>.md. El cuerpo es la descripción corta.
+const experience = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
+	schema: z
+		.object({
+			kind: z.enum(['work', 'internship', 'education']),
+			organization: z.string(),
+			organizationUrl: z.url().optional(),
+			location: z.string(),
+			title: z.string(),
+			start: z.coerce.date(),
+			end: z.coerce.date().optional(),
+			stack: z.array(z.string()).default([]),
+			draft: z.boolean().default(false),
+		})
+		.refine((d) => !d.end || d.end >= d.start, {
+			message: 'end no puede ser anterior a start',
+			path: ['end'],
+		}),
+});
+
+export const collections = { projects, experience };
